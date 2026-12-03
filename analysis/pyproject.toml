@@ -1,0 +1,8 @@
+[project]
+name = "benchkit"
+version = "0.1.0"
+description = "Analysis for ondevice-llm-bench: CSV, statistics, charts and README numbers from raw harness output"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

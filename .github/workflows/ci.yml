@@ -1,0 +1,59 @@
+# What CI can check without a GPU: the analysis code, the harness core, and
+# that the full Swift package (MLX included) compiles. Measurements only run
+# on real devices; see docs/REPRODUCE.md.
+name: CI
+on: [push, pull_request]
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r analysis/requirements.txt
+      - run: cd analysis && python -m pytest -q
+
+  bench-core-linux:
+    # BenchCore has no dependencies, so its tests run anywhere.
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd Packages/BenchCore && swift test
+
+  build-macos:
+    # Compiles the harness and the iPhone app against the pinned versions.
+    # Needs an Xcode with Swift 6.3+ (mlx-swift 0.33.0 requires it); since
+    # Xcode 26 the Metal toolchain is a separate download.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && swift --version
+      - run: xcodebuild -downloadComponent MetalToolchain
+      - run: cd Packages/BenchCore && swift test
+      - name: Dependency pins
+        # Package.resolved is created on the first `swift package resolve`
+        # and must be committed (docs/REPRODUCE.md). Until it is, CI resolves
+        # fresh and says so instead of failing.
+        run: |
+          if [ -f Package.resolved ]; then
+            echo "PIN_FLAG=-onlyUsePackageVersionsFromResolvedFile" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Package.resolved is not committed; building with freshly resolved versions"
+            swift package resolve
+          fi
+      - name: Mac harness
+        run: >
+          xcodebuild build -scheme bench -configuration Release
+          -destination "platform=macOS,arch=arm64" -derivedDataPath .build/xcode
+          $PIN_FLAG -skipPackagePluginValidation -skipMacroValidation
+      - name: iPhone app (unsigned)
+        run: |
+          brew install xcodegen
+          (cd apps/BenchApp && xcodegen generate)
+          mkdir -p apps/BenchApp/BenchApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm
+          cp Package.resolved apps/BenchApp/BenchApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+          xcodebuild build -project apps/BenchApp/BenchApp.xcodeproj -scheme BenchApp -configuration Release \
+            -destination "generic/platform=iOS" -derivedDataPath .build/iphone \
+            $PIN_FLAG -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO

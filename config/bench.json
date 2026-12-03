@@ -1,0 +1,138 @@
+{
+  "models": [
+    {
+      "key": "gemma3-1b",
+      "family": "gemma3",
+      "params_b": 1.0,
+      "enabled": true,
+      "template_flags": {},
+      "extra_eos": [
+        "<end_of_turn>"
+      ],
+      "variants": {
+        "4": {
+          "id": "mlx-community/gemma-3-1b-it-4bit",
+          "revision": "2d44e83dc9e80843d22fb941d3d699a0b1351aa6"
+        },
+        "8": {
+          "id": "mlx-community/gemma-3-1b-it-8bit",
+          "revision": "7b963136f21d05ca8b367c93a9c47a7944ad281a"
+        }
+      }
+    },
+    {
+      "key": "qwen3-1.7b",
+      "family": "qwen3",
+      "params_b": 1.7,
+      "enabled": true,
+      "template_flags": {
+        "enable_thinking": false
+      },
+      "extra_eos": [
+        "<|im_end|>"
+      ],
+      "variants": {
+        "4": {
+          "id": "mlx-community/Qwen3-1.7B-4bit",
+          "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+        },
+        "8": {
+          "id": "mlx-community/Qwen3-1.7B-8bit",
+          "revision": "8c24f6782a91421513803ce527a27dcc560ab904"
+        }
+      }
+    },
+    {
+      "key": "llama3.2-3b",
+      "family": "llama3",
+      "params_b": 3.2,
+      "enabled": true,
+      "template_flags": {},
+      "extra_eos": [
+        "<|eot_id|>"
+      ],
+      "variants": {
+        "4": {
+          "id": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+          "revision": "7f0dc925e0d0afb0322d96f9255cfddf2ba5636e"
+        },
+        "8": {
+          "id": "mlx-community/Llama-3.2-3B-Instruct-8bit",
+          "revision": "ff054899609078569493def2823f9acd2780c0c9"
+        }
+      }
+    },
+    {
+      "key": "qwen3-4b",
+      "family": "qwen3",
+      "params_b": 4.0,
+      "enabled": true,
+      "template_flags": {
+        "enable_thinking": false
+      },
+      "extra_eos": [
+        "<|im_end|>"
+      ],
+      "variants": {
+        "4": {
+          "id": "mlx-community/Qwen3-4B-4bit",
+          "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25"
+        },
+        "8": {
+          "id": "mlx-community/Qwen3-4B-8bit",
+          "revision": "0348ad770d2ae658ca47b0579b2d2c37b20bbcac"
+        }
+      }
+    },
+    {
+      "key": "llama3.2-1b",
+      "family": "llama3",
+      "params_b": 1.2,
+      "enabled": false,
+      "template_flags": {},
+      "extra_eos": [
+        "<|eot_id|>"
+      ],
+      "variants": {
+        "4": {
+          "id": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+          "revision": "08231374eeacb049a0eade7922910865b8fce912"
+        },
+        "8": {
+          "id": "mlx-community/Llama-3.2-1B-Instruct-8bit",
+          "revision": "d48cdf0a4ea22d893b7c63a99d6a693e24822795"
+        }
+      }
+    }
+  ],
+  "burst": {
+    "prompt_targets": [
+      128,
+      512,
+      2048
+    ],
+    "gen_tokens": 256,
+    "warmup_runs": 3,
+    "pairs_per_model": 4,
+    "runs_per_block_per_length": 5,
+    "cooldown_s": 60,
+    "idle_baseline_s": 10,
+    "nominal_timeout_s": 900
+  },
+  "sustained": {
+    "prompt_target": 512,
+    "duration_s": 600,
+    "duty_on_s": 20,
+    "duty_off_s": 10,
+    "reps": 3,
+    "max_tokens_per_window": 8192
+  },
+  "selfcheck": {
+    "model_key": "gemma3-1b",
+    "bits": 4,
+    "prompt_target": 512,
+    "runs": 20,
+    "tolerance": 0.03
+  },
+  "hash_tokens": 64
+}

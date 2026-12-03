@@ -1,0 +1,6 @@
+# Pinned so that the report regenerated from the same CSV is identical.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.1.1

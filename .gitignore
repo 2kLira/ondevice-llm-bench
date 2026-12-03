@@ -1,0 +1,13 @@
+.build/
+.swiftpm/
+DerivedData/
+apps/BenchApp/BenchApp.xcodeproj/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/.state/
+results/smoke/
+results/buildinfo.json
+.DS_Store
+apps/BenchApp/BenchApp/Info.plist
+apps/BenchApp/BenchApp/BenchApp.entitlements

@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional display names for hardware identifiers in charts and the README. The identifier itself (hw.model / hw.machine) is what every CSV row records; add your devices here, e.g. \"Mac17,2\": \"MacBook Pro (M5, 24 GB)\".",
+  "names": {}
+}
